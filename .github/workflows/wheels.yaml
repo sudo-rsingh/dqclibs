@@ -33,12 +33,16 @@ jobs:
           python -m cibuildwheel --output-dir wheelhouse
         env:
           CIBW_BEFORE_BUILD: python -m pip install cmake
-          #CIBW_BEFORE_BUILD_LINUX: yum install -y openblas-devel.x86_64 gcc
           CIBW_BEFORE_BUILD_MACOS: brew install openblas gcc
           CIBW_ARCHS: x86_64
           CIBW_BUILD: cp3{8,9,10,11,12,13}-*
           CIBW_BUILD_VERBOSITY: 3
           CIBW_REPAIR_WHEEL_COMMAND_LINUX: auditwheel -v repair -w {dest_dir} {wheel}
+          CIBW_ENVIRONMENT_LINUX: >
+            CMAKE_PREFIX_PATH=/usr/lib64
+            BLAS_LIBRARIES=/usr/lib64/libopenblas.so
+            LAPACK_LIBRARIES=/usr/lib64/libopenblas.so
+            LD_LIBRARY_PATH=/usr/lib64:${LD_LIBRARY_PATH}
 
       - uses: actions/upload-artifact@v4
         with:
