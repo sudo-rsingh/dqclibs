@@ -38,7 +38,7 @@ endif()
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
-option(USE_OPENMP "Use OpenMP for library compilation" OFF)
+option(USE_OPENMP "Use OpenMP for library compilation" ON)
 
 # Architecture specified cmake flags.  See also the templates in
 # pyscf/lib/cmake_arch_config
@@ -84,6 +84,7 @@ if(BUILD_LIBCINT)
             -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
             -DBLAS_LIBRARIES=${BLAS_LIBRARIES}
             -DCMAKE_LIBRARY_OUTPUT_DIRECTORY=${CMAKE_LIBRARY_OUTPUT_DIRECTORY}
+            -DCMAKE_C_FLAGS=${OpenMP_C_FLAGS}
   )
 endif()
 include_directories(${PROJECT_SOURCE_DIR})
