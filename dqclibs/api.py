@@ -35,6 +35,8 @@ def _library_loader(name: str, relpath: str) -> Callable:
 
 CINT = _library_loader("cint", _libcint_relpath)
 CGTO = _library_loader("cgto", _libcgto_relpath)
+# Load CGTO before CPBC to ensure symbols are resolved
+_ = CGTO()
 CPBC = _library_loader("cpbc", _libcpbc_relpath)
 # CVHF = _library_loader("CVHF", _libcvhf_relpath)
 CSYMM = _library_loader("symm", _libcsymm_relpath)
